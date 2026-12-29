@@ -18,6 +18,10 @@ jobs:
           java-version: '17'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Install fallback icon generator dependency
+        run: python3 -m pip install --user pillow
+      - name: Generate minimalist fallback icons for unmapped images
+        run: python3 tools/generate_fallback_icons.py
       - name: Build APK
         run: gradle assembleDebug
       - name: Upload APK

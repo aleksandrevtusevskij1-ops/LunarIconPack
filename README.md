@@ -1,36 +1,15 @@
 # Lunar Icon Pack
 
-Android icon-pack project extracted from the `icons` resource inside the supplied `Lunar.mtz` theme.
+Unofficial Android icon-pack port of the supplied Lunar MTZ icons. Original icon artwork credit belongs to Xenonity; this Android compatibility project is a separate port.
 
-- 340 PNG app icons copied into `app/src/main/res/drawable-nodpi/`
-- Launcher mappings in `app/src/main/res/xml/appfilter.xml`
-- GitHub Actions workflow builds a debug APK and uploads it as an artifact.
+## What changed
+- Preserves the 340 supplied PNG icons and their current appfilter mappings.
+- Adds common icon-pack discovery intent actions for third-party launchers.
+- Adds `tools/generate_fallback_icons.py`: before the APK build, it creates simple, deterministic, colored monogram icons for any `appfilter.xml` entries whose drawable PNG is missing.
+- GitHub Actions installs Pillow, runs the fallback generator, builds the debug APK, and uploads it as an artifact.
 
-## Build with GitHub Actions
-1. Create a GitHub repository and upload/push all files from this project.
-2. Open **Actions** and run **Build Icon Pack APK** (or push to `main`).
-3. Open the successful workflow run, download the `Lunar-Icon-Pack-APK` artifact, and extract `app-debug.apk`.
+## Build
+Push the project to the `main` branch or manually run **Actions → Build Icon Pack APK**. Download the `Lunar-Icon-Pack-APK` artifact from the successful run.
 
-## Termux upload (GitHub token)
-Never paste your GitHub token into chat or commit it to the repository. Create a repository on GitHub, then in Termux:
-
-```sh
-pkg update
-pkg install git gh
-gh auth login
-```
-
-Choose GitHub.com, HTTPS, and authenticate using the browser/device flow. Then from the extracted project directory:
-
-```sh
-git init
-git add .
-git commit -m "Initial Lunar icon pack project"
-git branch -M main
-gh repo create lunar-icon-pack --public --source=. --remote=origin --push
-```
-
-If you already created the repository, use its URL as the remote instead of `gh repo create`.
-
-## Important compatibility note
-The source MTZ contains 340 PNG icons. `appfilter.xml` uses package-name-based component placeholders because the MTZ does not include each app's exact launcher activity class. Some launchers may need component mappings adjusted for exact app matching. The project is a starting icon-pack APK, not a guarantee of automatic support in every launcher.
+## Important limits
+A standard icon-pack APK cannot automatically discover every app installed on a user's phone and dynamically create icons for all of them inside every launcher. The fallback generator handles app entries present in `appfilter.xml` when their image file is missing. To add an unknown installed app, add its package/activity mapping to `appfilter.xml`; the build then generates a minimalist fallback if its drawable is absent. Launcher support and exact activity matching vary by launcher.

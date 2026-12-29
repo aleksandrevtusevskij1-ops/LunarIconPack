@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Lunar Icon Pack" android:allowBackup="false">
-        <activity android:name=".MainActivity" android:exported="true">
+    <application
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:label="Lunar Icon Pack"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Lunar Icon Pack">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Common icon-pack discovery actions used by third-party launchers -->
+            <intent-filter><action android:name="org.adw.launcher.THEMES"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.novalauncher.THEME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.teslacoilsw.launcher.THEME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.anddoes.launcher.THEME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.dlto.atom.launcher.THEME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.gau.go.launcherex.theme"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.huawei.android.launcher.THEME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="com.sonymobile.home.THEME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
         </activity>
     </application>
 </manifest>
